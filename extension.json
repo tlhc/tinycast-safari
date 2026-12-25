@@ -1,0 +1,96 @@
+{
+  "id": "safari",
+  "name": "Safari",
+  "version": "1.0.0",
+  "description": "Search Safari's open tabs, iCloud tabs, bookmarks, history and Reading List.",
+  "author": { "name": "tlhc", "github": "tlhc" },
+  "categories": ["web"],
+  "icon": "assets/icon.png",
+  "permissions": [],
+  "automationTargets": ["com.apple.Safari"],
+  "preferences": [
+    {
+      "name": "icloud-tabs",
+      "title": "Show tabs from other devices",
+      "type": "checkbox",
+      "default": true,
+      "description": "Reads the iCloud tabs that Safari keeps on this Mac."
+    }
+  ],
+  "commands": [
+    {
+      "name": "cloud-tabs",
+      "title": "Search Tabs",
+      "mode": "view",
+      "keywords": ["safari", "switch", "icloud", "devices"]
+    },
+    {
+      "name": "search-all",
+      "title": "Search Tabs, Bookmarks and History",
+      "mode": "view",
+      "keywords": ["safari", "everything"]
+    },
+    {
+      "name": "search-history",
+      "title": "Search History",
+      "mode": "view",
+      "keywords": ["safari", "visited", "pages"]
+    },
+    {
+      "name": "search-bookmarks",
+      "title": "Search Bookmarks",
+      "mode": "view",
+      "keywords": ["safari", "favorites"]
+    },
+    {
+      "name": "reading-list",
+      "title": "Search Reading List",
+      "mode": "view",
+      "keywords": ["safari", "read later", "unread"],
+      "preferences": [
+        {
+          "name": "group-by-status",
+          "title": "Separate unread from read",
+          "type": "checkbox",
+          "default": true
+        },
+        {
+          "name": "hide-read",
+          "title": "Hide what is read",
+          "type": "checkbox",
+          "default": false
+        }
+      ]
+    },
+    {
+      "name": "add-to-reading-list",
+      "title": "Add to Reading List",
+      "mode": "no-view",
+      "keywords": ["safari", "read later", "save"]
+    },
+    {
+      "name": "copy-to-clipboard",
+      "title": "Copy Address of Current Tab",
+      "mode": "no-view",
+      "keywords": ["safari", "url", "link"]
+    },
+    {
+      "name": "copy-title-as-link-to-clipboard",
+      "title": "Copy Current Tab as Markdown Link",
+      "mode": "no-view",
+      "keywords": ["safari", "url", "title"]
+    },
+    {
+      "name": "close-other-tabs",
+      "title": "Close Other Tabs",
+      "mode": "no-view",
+      "keywords": ["safari"]
+    },
+    {
+      "name": "new-window",
+      "title": "New Safari Window",
+      "mode": "no-view",
+      "keywords": ["open"]
+    }
+  ]
+}
