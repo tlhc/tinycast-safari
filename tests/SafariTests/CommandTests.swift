@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Testing
 
@@ -75,7 +76,8 @@ import Testing
         let root = URL(filePath: #filePath).deletingLastPathComponent()
             .deletingLastPathComponent().deletingLastPathComponent()
         let manifest = try ExtensionManifest.validated(from: Data(contentsOf: root.appending(path: "extension.json")))
-        #expect(FileManager.default.fileExists(atPath: root.appending(path: manifest.icon).path))
+        let symbol = try #require(manifest.icon.symbol)
+        #expect(NSImage(systemSymbolName: symbol, accessibilityDescription: nil) != nil)
         for command in manifest.commands {
             let tinycast = FakeTinycast(FakeSafari(window))
             try tinycast.start(command.name)

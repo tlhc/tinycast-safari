@@ -1,11 +1,11 @@
 {
   "id": "safari",
   "name": "Safari",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Search Safari's open tabs, iCloud tabs, bookmarks, history and Reading List.",
   "author": { "name": "tlhc", "github": "tlhc" },
   "categories": ["web"],
-  "icon": "assets/icon.png",
+  "icon": { "symbol": "safari", "tint": "blue" },
   "permissions": [],
   "automationTargets": ["com.apple.Safari"],
   "preferences": [

@@ -46,7 +46,7 @@ pinyin finds nothing.
 
 ## Permissions
 
-- **Automation**, for open tabs. macOS asks the first time.
+- **Automation**, to see the open tabs and to open or close pages. macOS asks the first time.
 - **Full Disk Access**, for iCloud tabs, bookmarks, history, the Reading List and site icons. Turn it on for
   Tinycast Dev in System Settings › Privacy & Security. Open tabs work without it.
 
@@ -64,7 +64,7 @@ You need an Apple silicon Mac with macOS 26 or later, and Xcode 27 to build Tiny
 
    ```sh
    git clone https://github.com/abue-ammar/tinycast.git && cd tinycast
-   git checkout d86200bc53eb5a7a34c52b66bd664e31023f9579
+   git checkout 84261ea0b660adc2a86dbae05b8154d365d87963
    xcodebuild -project Tinycast.xcodeproj -scheme Tinycast -configuration Debug \
      -derivedDataPath build/DerivedData CODE_SIGN_IDENTITY=- build
    open "build/DerivedData/Build/Products/Debug/Tinycast Dev.app"
@@ -73,7 +73,8 @@ You need an Apple silicon Mac with macOS 26 or later, and Xcode 27 to build Tiny
    With this ad hoc signature macOS forgets the app's permissions after each build. Tinycast's
    [signing guide](https://github.com/abue-ammar/tinycast/blob/main/docs/signing.md) has a way around that.
 
-2. In its **Settings › Extensions**, turn on **Enable Extensions** and **Run bundles from the developer folder**.
+2. In its **Settings › Manage Extensions**, turn on **Enable Extensions**. Then select **Developer Mode** in the
+   sidebar and turn on **Run bundles from the developer folder**.
 
 3. Put the extension into that folder:
 

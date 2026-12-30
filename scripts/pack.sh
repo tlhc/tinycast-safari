@@ -11,7 +11,6 @@ swift build -c release
 rm -rf "$bundle"
 mkdir -p "$bundle/Contents/MacOS" "$bundle/Contents/Resources"
 cp "$(swift build -c release --show-bin-path)/Safari" "$bundle/Contents/MacOS/$id"
-cp -R assets "$bundle/Contents/Resources/"
 # The source manifest leaves out the protocol version, which the packed copy must have.
 sed '1s/{/{\n  "api": "1.0",/' extension.json > "$bundle/Contents/Resources/extension.json"
 
